@@ -1,0 +1,614 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0a1929 0%, #1a3a5a 50%, #0a1929 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+}
+
+/* Efeito de Neve */
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    color: white;
+    font-size: 1.5em;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* Cartão */
+.card {
+    width: 90%;
+    max-width: 500px;
+    height: 600px;
+    perspective: 1000px;
+    z-index: 10;
+    position: relative;
+}
+
+@media (max-width: 768px) {
+    .card {
+        width: 95%;
+        height: 550px;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        height: 500px;
+    }
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
+.card-front {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b1538 100%);
+    color: white;
+}
+
+.card-back {
+    background: linear-gradient(135deg, #1a5f3f 0%, #0d3d26 100%);
+    color: white;
+    transform: rotateY(180deg);
+    overflow-y: auto;
+}
+
+/* Ornamentos no card front */
+.ornament {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    animation: float 3s ease-in-out infinite;
+}
+
+.ornament-1 {
+    background: #ffd700;
+    top: 20%;
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.ornament-2 {
+    background: #ff6b6b;
+    top: 30%;
+    right: 20%;
+    animation-delay: 0.5s;
+}
+
+.ornament-3 {
+    background: #4ecdc4;
+    bottom: 25%;
+    left: 20%;
+    animation-delay: 1s;
+}
+
+.ornament-4 {
+    background: #ffe66d;
+    bottom: 30%;
+    right: 15%;
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.1);
+    }
+}
+
+/* Título */
+.title {
+    font-size: 3.5em;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5em;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2em;
+        margin-bottom: 15px;
+    }
+}
+
+.subtitle {
+    font-size: 1.2em;
+    text-align: center;
+    opacity: 0.9;
+    animation: blink 2s ease-in-out infinite;
+}
+
+@media (max-width: 480px) {
+    .subtitle {
+        font-size: 1em;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 0.9;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.star {
+    font-size: 4em;
+    margin-top: 30px;
+    animation: rotate 3s linear infinite;
+}
+
+@media (max-width: 480px) {
+    .star {
+        font-size: 3em;
+        margin-top: 20px;
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Árvore de Natal */
+.tree {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    margin: 20px auto;
+}
+
+@media (max-width: 480px) {
+    .tree {
+        width: 150px;
+        height: 200px;
+    }
+}
+
+.tree-top,
+.tree-middle,
+.tree-bottom {
+    position: absolute;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+}
+
+.tree-top {
+    width: 0;
+    height: 0;
+    border-bottom: 60px solid #2d5016;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.tree-middle {
+    width: 0;
+    height: 0;
+    border-bottom: 70px solid #3a6b1f;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left-width: 70px;
+    border-right-width: 70px;
+}
+
+.tree-bottom {
+    width: 0;
+    height: 0;
+    border-bottom: 80px solid #2d5016;
+    top: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left-width: 90px;
+    border-right-width: 90px;
+}
+
+@media (max-width: 480px) {
+    .tree-top {
+        border-left-width: 40px;
+        border-right-width: 40px;
+        border-bottom-width: 50px;
+    }
+    
+    .tree-middle {
+        border-left-width: 55px;
+        border-right-width: 55px;
+        border-bottom-width: 60px;
+        top: 40px;
+    }
+    
+    .tree-bottom {
+        border-left-width: 70px;
+        border-right-width: 70px;
+        border-bottom-width: 65px;
+        top: 90px;
+    }
+}
+
+.trunk {
+    position: absolute;
+    width: 30px;
+    height: 40px;
+    background: #8b4513;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@media (max-width: 480px) {
+    .trunk {
+        width: 25px;
+        height: 35px;
+    }
+}
+
+.star-top {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5em;
+    animation: twinkle 1.5s ease-in-out infinite;
+    z-index: 5;
+}
+
+@media (max-width: 480px) {
+    .star-top {
+        font-size: 2em;
+        top: -25px;
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translateX(-50%) scale(1.2);
+    }
+}
+
+/* Luzes da árvore */
+.light {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: glow 2s ease-in-out infinite;
+}
+
+.light-1 {
+    background: #ff0000;
+    top: 20px;
+    left: 30%;
+    animation-delay: 0s;
+}
+
+.light-2 {
+    background: #00ff00;
+    top: 70px;
+    left: 20%;
+    animation-delay: 0.3s;
+}
+
+.light-3 {
+    background: #ffff00;
+    top: 70px;
+    right: 20%;
+    animation-delay: 0.6s;
+}
+
+.light-4 {
+    background: #ff00ff;
+    top: 130px;
+    left: 25%;
+    animation-delay: 0.9s;
+}
+
+.light-5 {
+    background: #00ffff;
+    top: 130px;
+    right: 25%;
+    animation-delay: 1.2s;
+}
+
+.light-6 {
+    background: #ff8800;
+    top: 180px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation-delay: 1.5s;
+}
+
+@media (max-width: 480px) {
+    .light {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px currentColor;
+    }
+    50% {
+        opacity: 0.5;
+        box-shadow: 0 0 20px currentColor;
+    }
+}
+
+/* Mensagem */
+.message {
+    text-align: center;
+    margin-top: 30px;
+    padding: 0 20px;
+}
+
+@media (max-width: 480px) {
+    .message {
+        margin-top: 20px;
+        padding: 0 15px;
+    }
+}
+
+.message-title {
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+    .message-title {
+        font-size: 1.6em;
+    }
+}
+
+@media (max-width: 480px) {
+    .message-title {
+        font-size: 1.3em;
+        margin-bottom: 15px;
+    }
+}
+
+.message-text {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+    .message-text {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .message-text {
+        font-size: 0.9em;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+}
+
+.message-signature {
+    font-size: 1.2em;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+@media (max-width: 480px) {
+    .message-signature {
+        font-size: 1em;
+    }
+}
+
+/* Botão Fechar */
+.close-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid white;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.close-btn:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 480px) {
+    .close-btn {
+        padding: 10px 25px;
+        font-size: 1em;
+        margin-top: 15px;
+    }
+}
+
+/* Textos flutuantes */
+.floating-text {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.floating-text span {
+    position: absolute;
+    font-size: 2.5em;
+    animation: floatAround 15s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+@media (max-width: 480px) {
+    .floating-text span {
+        font-size: 2em;
+    }
+}
+
+.text-1 {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.text-2 {
+    top: 20%;
+    right: 15%;
+    animation-delay: 3s;
+}
+
+.text-3 {
+    bottom: 25%;
+    left: 15%;
+    animation-delay: 6s;
+}
+
+.text-4 {
+    bottom: 15%;
+    right: 10%;
+    animation-delay: 9s;
+}
+
+.text-5 {
+    top: 50%;
+    left: 5%;
+    animation-delay: 12s;
+}
+
+@keyframes floatAround {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(20px, -30px) rotate(90deg);
+    }
+    50% {
+        transform: translate(-15px, 20px) rotate(180deg);
+    }
+    75% {
+        transform: translate(30px, 15px) rotate(270deg);
+    }
+}
+
+/* Scrollbar personalizada para card-back */
+.card-back::-webkit-scrollbar {
+    width: 8px;
+}
+
+.card-back::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.card-back::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.card-back::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
